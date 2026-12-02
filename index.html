@@ -1,0 +1,126 @@
+<!DOCTYPE html> <!-- Сообщает браузеру, что это современный HTML5-документ -->
+<html lang="ru"> <!-- Корневой тег страницы; основной язык — русский -->
+<head> <!-- Служебный раздел страницы -->
+    <meta charset="UTF-8"> <!-- Кодировка UTF-8 для отображения русских букв -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- Режим совместимости для Edge -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Корректный масштаб для медиа-запросов -->
+    <title>Осенний уют — Grid-верстка</title> <!-- Заголовок страницы во вкладке браузера -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Подключаем внешний файл стилей из папки css (Задание 1) -->
+</head> <!-- Конец служебного раздела -->
+<body> <!-- body является главным grid-контейнером с тремя строками: 100px 1fr 100px (Задание 1) -->
+    <!-- СЕКЦИЯ 1 (ряд 100px): Шапка сайта (Задание 1) -->
+    <header>
+        <div class="container header__inner"> <!-- Центрированный контейнер шириной 1140px -->
+            <div class="site-logo"> <!-- Логотип и название осеннего магазина -->
+                <img src="img/logo.svg" alt="Логотип"> <!-- Иконка-логотип -->
+                <span>ОСЕННИЙ УЮТ</span> <!-- Название сайта -->
+            </div>
+            <nav class="header__nav"> <!-- Простая навигация по разделам страницы -->
+                <a href="#catalog">Каталог</a>
+                <a href="#gallery">Галерея </a>
+                <a href="#gallery1">Галерея </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- СЕКЦИЯ 2 (ряд 1fr): Основное содержимое — растягивается и прижимает подвал к низу (Задание 1) -->
+    <main>
+        <div class="container"> <!-- Центрированный контейнер шириной 1140px -->
+
+            <!-- ЗАДАНИЕ 2: Каталог из 8 карточек на CSS Grid (4 колонки -> 3 при 992px -> 2 при 576px) -->
+            <h2 class="section-title" id="catalog">Осенний каталог (Grid)</h2> <!-- Заголовок каталога -->
+            <div class="catalog"> <!-- Grid-контейнер каталога (Задание 2) -->
+                <div class="catalog__item"> <!-- Карточка товара №1 (оформлена как на рис. 5, но в осенних тонах) -->
+                    <img src="img/hoodie.webp" alt="Укороченное худи"> <!-- Изображение товара по центру -->
+                    <p class="catalog__name">Укороченное худи</p> <!-- Название товара -->
+                    <p class="catalog__price">3 900 руб.</p> <!-- Цена товара -->
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №2 -->
+                    <img src="img/plaid.webp" alt="Клетчатый плед">
+                    <p class="catalog__name">Шерстяной плед</p>
+                    <p class="catalog__price">4 200 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №3 -->
+                    <img src="img/perfume.webp" alt="Парфюм Золотой янтарь">
+                    <p class="catalog__name">Парфюм «Янтарь»</p>
+                    <p class="catalog__price">4 800 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №4 -->
+                    <img src="img/candles.webp" alt="Свечи с корицей">
+                    <p class="catalog__name">Свечи «Корица»</p>
+                    <p class="catalog__price">1 350 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №5 -->
+                    <img src="img/heels.webp" alt="Замшевые туфли">
+                    <p class="catalog__name">Замшевые туфли</p>
+                    <p class="catalog__price">5 400 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №6 -->
+                    <img src="img/book.webp" alt="Книга для осенних вечеров">
+                    <p class="catalog__name">Осенняя книга</p>
+                    <p class="catalog__price">1 200 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №7 -->
+                    <img src="img/i.webp" alt="Подарочный бокс Уют">
+                    <p class="catalog__name">Бокс «Уют»</p>
+                    <p class="catalog__price">3 400 руб.</p>
+                </div>
+                <div class="catalog__item"> <!-- Карточка товара №8 -->
+                    <img src="img/plaid.webp" alt="Тёплый плед в клетку">
+                    <p class="catalog__name">Плед «Карамель»</p>
+                    <p class="catalog__price">2 900 руб.</p>
+                </div>
+            </div> <!-- Конец блока catalog -->
+
+            <!-- ЗАДАНИЕ 3 (часть 1): Сложная галерея из 12 колонок и 3 рядов по координатам линий (grid-column / grid-row) -->
+            <h2 class="section-title" id="gallery">Галерея (grid-column и grid-row)</h2> <!-- Заголовок первой галереи -->
+            <div class="gallery"> <!-- Grid-контейнер 12x3 (Задание 3) -->
+                <div class="gallery__logo"> <!-- Блок логотипа: занимает колонки 1..4 и ряд 1..2; выровнен через flex -->
+                    <p class="gallery__heading">ГАЛЕРЕЯ</p> <!-- Подпись «ГАЛЕРЕЯ», как на рис. 12 -->
+                    <!-- Встроенный SVG-логотип внутри блока gallery__logo (по шаблону Задания 3) -->
+                    <svg width="46" height="46" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,2 27,9 20,16 13,9" fill="#c46a2d"/>
+                        <polygon points="20,24 27,31 20,38 13,31" fill="#c46a2d"/>
+                        <polygon points="2,20 9,13 16,20 9,27" fill="#d99043"/>
+                        <polygon points="24,20 31,13 38,20 31,27" fill="#d99043"/>
+                    </svg>
+                    <p class="gallery__sub">ОСЕННИЙ УЮТ</p> <!-- Название магазина под логотипом -->
+                </div>
+                <div class="gallery__img1"></div> <!-- Фото 1: колонки 4/9, ряд 1/2 (фон задаётся в CSS) -->
+                <div class="gallery__img2"></div> <!-- Фото 2: колонки 9/13, ряд 1/2 -->
+                <div class="gallery__img3"></div> <!-- Большое фото 3: колонки 1/8, ряды 2/4 -->
+                <div class="gallery__img4"></div> <!-- Фото 4: колонки 8/13, ряд 2/3 -->
+                <div class="gallery__img5"></div> <!-- Фото 5: колонки 8/13, ряд 3/4 -->
+            </div> <!-- Конец первой галереи -->
+
+            <!-- ЗАДАНИЕ 3 (часть 2): Та же сложная галерея, построенная с помощью шаблона областей (grid-template-areas) -->
+            <h2 class="section-title" id="gallery1">Галерея (grid-template-areas)</h2> <!-- Заголовок второй галереи -->
+            <div class="gallery1"> <!-- Grid-контейнер с именованными областями l, i1, i2, i3, i4, i5 -->
+                <div class="gallery1__logo"> <!-- Область l -->
+                    <p class="gallery__heading">ГАЛЕРЕЯ</p>
+                    <svg width="46" height="46" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,2 27,9 20,16 13,9" fill="#c46a2d"/>
+                        <polygon points="20,24 27,31 20,38 13,31" fill="#c46a2d"/>
+                        <polygon points="2,20 9,13 16,20 9,27" fill="#d99043"/>
+                        <polygon points="24,20 31,13 38,20 31,27" fill="#d99043"/>
+                    </svg>
+                    <p class="gallery__sub">ОСЕННИЙ УЮТ</p>
+                </div>
+                <div class="gallery1__img1"></div> <!-- Область i1 -->
+                <div class="gallery1__img2"></div> <!-- Область i2 -->
+                <div class="gallery1__img3"></div> <!-- Область i3 (большое осеннее фото слева на 2 ряда) -->
+                <div class="gallery1__img4"></div> <!-- Область i4 -->
+                <div class="gallery1__img5"></div> <!-- Область i5 -->
+            </div> <!-- Конец второй галереи -->
+
+        </div> <!-- Конец .container внутри main -->
+    </main>
+
+    <!-- СЕКЦИЯ 3 (ряд 100px): Подвал сайта, прижатый к низу страницы за счёт 1fr у main (Задание 1) -->
+    <footer>
+        <div class="container footer__inner">
+            <p>&copy; 2026 Осенний уют — Практическая работа 4 (CSS Grid)</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,384 @@
+/* =========================================================
+   ЗАДАНИЕ 1: Общая структура шаблона на CSS Grid
+   ========================================================= */
+* {
+    box-sizing: border-box; /* Учитываем padding и border внутри ширины и высоты всех элементов (Задание 2) */
+}
+
+html, body {
+    height: 100%; /* Задаём высоту 100%, чтобы подвал прижимался к низу окна браузера (Задание 1) */
+    margin: 0; /* Сбрасываем внешние отступы браузера */
+    padding: 0; /* Сбрасываем внутренние отступы */
+}
+
+body {
+    min-height: 100%; /* Позволяет странице расти ниже высоты экрана, когда контента много */
+    display: grid; /* Делаем body грид-контейнером — header, main и footer становятся grid-элементами (Задание 1) */
+    grid-template-rows: 100px 1fr 100px; /* 100px — шапка, 1fr — растягивающийся main, 100px — подвал (рис. 4) */
+    font-family: "Segoe UI", Arial, sans-serif; /* Аккуратный читаемый шрифт */
+    background-color: #faf2e6; /* Тёплый осенний кремовый фон страницы */
+    color: #3a2117; /* Тёмно-коричневый осенний цвет текста */
+}
+
+/* Основной центрирующий контейнер шириной 1140px (Задание 1, из методички) */
+.container {
+    max-width: 1140px; /* Максимальная ширина содержимого 1140px */
+    width: 100%; /* На узких экранах контейнер сжимается до 100% ширины */
+    margin: 0 auto; /* Центрируем контейнер по горизонтали */
+}
+
+/* Оформление шапки и подвала в осенней палитре */
+header {
+    background-color: #8f3d1c; /* Глубокий терракотовый осенний фон шапки */
+    color: #fff6ea; /* Светло-кремовый цвет текста */
+}
+
+.header__inner {
+    height: 100%; /* Растягиваем содержимое на всю высоту 100px строки шапки */
+    padding: 0 20px;
+    display: flex; /* Разводим логотип влево, а навигацию вправо */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.site-logo img {
+    width: 34px;
+    height: 34px;
+}
+
+.header__nav {
+    display: flex;
+    gap: 22px;
+}
+
+.header__nav a {
+    color: #fde8cd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.header__nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+main {
+    padding: 25px 0 45px; /* Отступы сверху и снизу вокруг основного содержимого */
+}
+
+footer {
+    background-color: #3e1e11; /* Тёмно-каштановый фон подвала */
+    color: #f2dec4; /* Светлый кремовый текст подвала */
+}
+
+.footer__inner {
+    height: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.footer__inner p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Заголовки разделов внутри main */
+.section-title {
+    margin: 30px 20px 10px;
+    font-size: 24px;
+    color: #6b2b12;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   ЗАДАНИЕ 2: Верстка каталога на CSS Grid (.catalog)
+   ========================================================= */
+.catalog {
+    display: grid; /* Превращаем каталог в grid-контейнер (код из методички) */
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 одинаковые колонки по 1 доле свободного пространства (рис. 6) */
+    row-gap: 20px; /* Интервал между рядами в 20px (код из методички, рис. 7) */
+    column-gap: 30px; /* Интервал между столбцами в 30px (код из методички, рис. 7) */
+    padding: 20px; /* Внутренние отступы 20px по условию Задания 2 */
+    box-sizing: border-box; /* Учитываем padding внутри ширины контейнера */
+}
+
+/* Карточка товара (стилизована по рис. 5 в осеннем каштановом цвете) */
+.catalog__item {
+    background-color: #4a2315; /* Глубокий тёплый каштановый фон карточки (осенний аналог тёмного блока с рис. 5) */
+    color: #fff6ea; /* Светлый кремовый текст названия и цены */
+    padding: 18px 16px 14px;
+    display: flex; /* Вертикальный flex для аккуратного расположения фото, названия и цены */
+    flex-direction: column;
+    border: 2px solid #c46a2d; /* Тёплая терракотовая рамка */
+}
+
+.catalog__item img {
+    width: 100%; /* Картинка занимает ширину карточки */
+    height: 190px; /* Одинаковая высота всех фото в каталоге */
+    object-fit: cover; /* Сохраняет пропорции фото без искажений */
+    margin: 0 auto 14px; /* Отступ снизу до названия товара */
+    display: block;
+}
+
+.catalog__name {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff6ea;
+}
+
+.catalog__price {
+    margin: 0;
+    font-size: 14px;
+    color: #f0b35a; /* Янтарно-золотой цвет цены */
+}
+
+/* Адаптация каталога с помощью медиа-запросов (Задание 2, рис. 9 и 10 — точный код из методички) */
+@media (max-width: 992px) {
+    .catalog {
+        grid-template-columns: 1fr 1fr 1fr; /* При ширине <= 992px выводим по 3 карточки в ряд */
+    }
+}
+
+@media (max-width: 576px) {
+    .catalog {
+        grid-template-columns: 1fr 1fr; /* При ширине <= 576px выводим по 2 карточки в ряд */
+    }
+
+    .header__inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   ЗАДАНИЕ 3 (часть 1): Сложная галерея на координатах линий (.gallery)
+   12 колонок, 3 ряда по 300px, интервал 30px
+   ========================================================= */
+.gallery {
+    display: grid; /* Делаем первую галерею grid-контейнером (код из методички) */
+    grid-template-columns: repeat(12, 1fr); /* 12 равных колонок с помощью функции repeat() */
+    grid-template-rows: repeat(3, 300px); /* 3 ряда высотой по 300px каждый */
+    grid-gap: 30px; /* Интервал 30px между рядами и колонками (код из методички) */
+    padding: 20px;
+}
+
+/* Блок логотипа: занимает 1-й ряд и колонки 1..3 (линии 1..4) — код из методички */
+.gallery__logo {
+    grid-column-start: 1; /* Элемент начинается с первой линии колонок */
+    grid-column-end: 4; /* Элемент заканчивается на четвёртой линии колонок */
+    grid-row-start: 1; /* Элемент начинается с первой линии рядов */
+    grid-row-end: 2; /* Элемент заканчивается на второй линии рядов */
+    display: flex; /* Преобразуем во flex-контейнер для центрирования логотипа (рис. 15) */
+    flex-direction: column; /* Ставим текст и SVG-иконку вертикально */
+    justify-content: center; /* Центрируем по вертикали */
+    align-items: center; /* Центрируем по горизонтали */
+    background-color: #f3e2ca; /* Мягкий осенний бежевый фон блока логотипа */
+    border: 2px solid #d9b282;
+}
+
+.gallery__heading {
+    margin: 0 0 10px;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #5c240e;
+}
+
+.gallery__sub {
+    margin: 10px 0 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9e4b1f;
+    font-weight: 600;
+}
+
+/* Фотография 1: колонки с 4 по 9 линию, 1-й ряд (точный код из методички) */
+.gallery__img1 {
+    grid-column: 4 / 9; /* Элемент расположен между 4 и 9 линией колонок */
+    grid-row: 1 / 2; /* Элемент расположен между 1 и 2 линией рядов */
+    background-image: url('../img/candles.webp'); /* Осенние свечи с корицей */
+    background-size: cover; /* Заполняет всю ячейку без пустых полей */
+    background-position: center; /* Центрирует изображение */
+}
+
+/* Фотография 2: колонки с 9 по 13 линию, 1-й ряд */
+.gallery__img2 {
+    grid-column: 9 / 13; /* Элемент занимает правые 4 колонки первого ряда */
+    grid-row: 1 / 2;
+    background-image: url('../img/perfume.webp'); /* Янтарный осенний парфюм */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Большая фотография 3: колонки с 1 по 8 линию, занимает сразу 2 ряда (со 2 по 4 линию) */
+.gallery__img3 {
+    grid-column: 1 / 8; /* Широкий левый блок (7 колонок) */
+    grid-row: 2 / 4; /* Высокий блок на 2 ряда (2-й и 3-й ряды) */
+    background-image: url('../img/i.webp'); /* Главный осенний коллаж i.webp */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Фотография 4: колонки с 8 по 13 линию, 2-й ряд */
+.gallery__img4 {
+    grid-column: 8 / 13; /* Правые 5 колонок во 2-м ряду */
+    grid-row: 2 / 3;
+    background-image: url('../img/plaid.webp'); /* Клетчатый плед */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Фотография 5: колонки с 8 по 13 линию, 3-й ряд */
+.gallery__img5 {
+    grid-column: 8 / 13; /* Правые 5 колонок в 3-м ряду */
+    grid-row: 3 / 4;
+    background-image: url('../img/book.webp'); /* Открытая книга */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Адаптация первой галереи (.gallery) на 768px по рисунку 17 из методички */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* На планшете/телефоне переходим на 2 колонки */
+        grid-template-rows: 180px 240px 240px 240px 240px; /* 5 рядов, как на рис. 17 */
+        grid-gap: 20px;
+    }
+
+    .gallery__logo {
+        grid-column: 1 / 3; /* Логотип растягивается на всю ширину 1-го ряда */
+        grid-row: 1 / 2;
+    }
+
+    .gallery__img1 {
+        grid-column: 1 / 2; /* Фото 1 слева во 2-м ряду */
+        grid-row: 2 / 3;
+    }
+
+    .gallery__img2 {
+        grid-column: 2 / 3; /* Фото 2 справа во 2-м ряду */
+        grid-row: 2 / 3;
+    }
+
+    .gallery__img3 {
+        grid-column: 1 / 3; /* Большое фото 3 на всю ширину в 3-м и 4-м рядах */
+        grid-row: 3 / 5;
+    }
+
+    .gallery__img4 {
+        grid-column: 1 / 2; /* Фото 4 слева в 5-м ряду */
+        grid-row: 5 / 6;
+    }
+
+    .gallery__img5 {
+        grid-column: 2 / 3; /* Фото 5 справа в 5-м ряду */
+        grid-row: 5 / 6;
+    }
+}
+
+/* =========================================================
+   ЗАДАНИЕ 3 (часть 2): Та же галерея через grid-template-areas (.gallery1)
+   ========================================================= */
+.gallery1 {
+    display: grid; /* Делаем вторую галерею grid-контейнером */
+    grid-template-columns: repeat(12, 1fr); /* 12 равных колонок */
+    grid-template-rows: repeat(3, 300px); /* 3 ряда по 300px */
+    /* Шаблон именованных областей (точный код из методички):
+       l — логотип, i1..i5 — фотографии */
+    grid-template-areas:
+        "l l l i1 i1 i1 i1 i1 i2 i2 i2 i2"
+        "i3 i3 i3 i3 i3 i3 i3 i4 i4 i4 i4 i4"
+        "i3 i3 i3 i3 i3 i3 i3 i5 i5 i5 i5 i5";
+    grid-gap: 30px; /* Отступы между ячейками 30px */
+    padding: 20px;
+}
+
+.gallery1__logo {
+    grid-area: l; /* Привязываем логотип к области l (код из методички) */
+    display: flex; /* Центрируем содержимое через flex */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3e2ca;
+    border: 2px solid #d9b282;
+}
+
+.gallery1__img1 {
+    grid-area: i1; /* Привязываем фото 1 к области i1 */
+    background-image: url('../img/candles.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery1__img2 {
+    grid-area: i2; /* Привязываем фото 2 к области i2 */
+    background-image: url('../img/perfume.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery1__img3 {
+    grid-area: i3; /* Привязываем большое фото 3 к области i3 (на 2 ряда) */
+    background-image: url('../img/i.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery1__img4 {
+    grid-area: i4; /* Привязываем фото 4 к области i4 */
+    background-image: url('../img/plaid.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery1__img5 {
+    grid-area: i5; /* Привязываем фото 5 к области i5 */
+    background-image: url('../img/book.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Адаптация второй галереи (.gallery1) ТОЛЬКО через изменение grid-template-areas (последний пункт работы) */
+@media (max-width: 768px) {
+    .gallery1 {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшете */
+        grid-template-rows: 180px 240px 240px 240px 240px;
+        /* Меняем только карту областей — дочерние блоки перестраиваются автоматически! */
+        grid-template-areas:
+            "l l"
+            "i1 i2"
+            "i3 i3"
+            "i3 i3"
+            "i4 i5";
+        grid-gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .gallery1 {
+        grid-template-columns: 1fr; /* На узких смартфонах выстраиваем все блоки в 1 столбец */
+        grid-template-rows: 150px repeat(5, 220px);
+        grid-template-areas:
+            "l"
+            "i1"
+            "i2"
+            "i3"
+            "i4"
+            "i5";
+    }
+}
